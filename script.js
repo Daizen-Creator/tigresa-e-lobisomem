@@ -644,7 +644,7 @@ if (M.linkSpotify) { const l = $("#sp-link"); l.href = M.linkSpotify; l.hidden =
 let audioOk = true;
 const tempo = (t) => (isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "--:--");
 // Sem o .mp3 (site publicado): toca o clipe oficial do YouTube por trás dos mesmos botões
-let sp = null, spDur = 0;
+let sp = null, spDur = 0, ytTocando = false;
 function usarVideo() {
   if (document.body.classList.contains("modo-video") || !M.youtubeId) return;
   document.body.classList.add("modo-video");
@@ -657,12 +657,14 @@ function usarVideo() {
           sp = {
             resume: () => yt.playVideo(),
             pause: () => yt.pauseVideo(),
-            togglePlay: () => (yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo()),
+            togglePlay: () => (ytTocando ? yt.pauseVideo() : yt.playVideo()),
             seek: (seg) => yt.seekTo(seg, true),
           };
         },
         onStateChange: (e) => {
-          document.body.classList.toggle("tocando", e.data === 1);
+          // 1 = tocando, 3 = carregando (conta como tocando para o botão)
+          ytTocando = e.data === 1 || e.data === 3;
+          document.body.classList.toggle("tocando", ytTocando);
           if (e.data === 0 && audio.loop) { yt.seekTo(0, true); yt.playVideo(); } // repetir
         },
       },

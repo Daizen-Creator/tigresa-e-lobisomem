@@ -501,7 +501,7 @@ P.push({
       $('.barra-legenda b', el).textContent = pct.toFixed(1) + '%';
       const aniversario = agora.getDate() === 12 && agora.getMonth() === 11;
       $('.hoje', el).textContent = aniversario
-        ? `Hoje faz ${agora.getFullYear() - dPedido.getFullYear()} ano(s) do “sim”. ♥`
+        ? (() => { const n = agora.getFullYear() - dPedido.getFullYear(); return `Hoje faz ${n} ${n === 1 ? 'ano' : 'anos'} do “sim”. ♥`; })()
         : 'e contando, todo segundo.';
     }
     tique();

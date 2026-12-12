@@ -148,7 +148,7 @@ const PLANOS = [
 const PIADAS = [
   { frase: "Beta 🤭",                            contexto: "Ou betinha. Eu te chamo assim o tempo todo e não vou parar nunca." },
   { frase: "Tchau! 👋",                          contexto: "O tchau que você me deu no dia em que a gente se conheceu. Desde então a gente vive dando tchau um pro outro." },
-  { frase: "Beta, o Xerex tá comendo 28 GB",     contexto: "Ninguém mais no mundo entende essa. E é exatamente por isso que ela é nossa." },
+  { frase: "Beta, o Xerex tá comendo 28 GB",     contexto: "O meme mais novo: ela fala isso toda hora, do nada. Ninguém mais entende — e é por isso que é nosso." },
   { frase: "É o gato. L gato. L.",               contexto: "O meme que a gente repete até hoje e ainda ri como se fosse a primeira vez." },
   { frase: "A metralhadora 💨",                   contexto: "Aquele dia em que você peidou nas minhas costas igual uma metralhadora. Nossa Senhora." },
   { frase: "O peido atômico ☢️",                  contexto: "Na sua casa. Foi terrível. Tem coisa que a gente nunca esquece, e essa é uma delas." },

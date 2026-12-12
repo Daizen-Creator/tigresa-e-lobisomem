@@ -23,7 +23,7 @@ const A = {
   verbetes: [
     ['beta', 'adj.', 'Diz-se de quem é fofo demais e não admite. Uso: “para de ser beta”. Variante carinhosa: <i>betinha</i>.'],
     ['tchau', 'interj.', 'Palavra que começou tudo. No nosso idioma significa “oi, pra sempre”.'],
-    ['Xerex', 's.m.', 'Entidade misteriosa de apetite digital. Abonação: “Beta, o Xerex tá comendo 28 GB”.'],
+    ['Xerex', 's.m. · gíria nova', 'Meme mais recente do casal, repetido por ela a cada cinco minutos: “Beta, o Xerex tá comendo 28 GB”. Uso: qualquer hora, qualquer assunto.'],
     ['L gato', 'loc.', '“É o gato. L gato. L.” Não precisa explicar. Ninguém entenderia mesmo.'],
     ['metralhadora', 's.f.', 'Rajada sonora disparada à queima-roupa nas costas de alguém. Sobreviventes: um. Traumas: alguns.'],
     ['peido atômico', 's.m.', 'Fenômeno registrado na casa dela. Nível de radiação: lendário. Área isolada por 40 minutos.'],

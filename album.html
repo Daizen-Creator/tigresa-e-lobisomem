@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nós · o livro de Daniel & Sara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="album.css">
+</head>
+<body>
+  <!-- Filtros de pintura (aquarela) usados pelos desenhos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="aquarela" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="3" result="ruido"/>
+        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="torto"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grao"/>
+        <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 -0.55 0.22" result="graoA"/>
+        <feComposite in="graoA" in2="torto" operator="in" result="graoDentro"/>
+        <feMerge><feMergeNode in="torto"/><feMergeNode in="graoDentro"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <canvas id="confete" class="confete" aria-hidden="true"></canvas>
+
+  <!-- Abertura -->
+  <div id="intro" class="intro">
+    <div class="intro-capa">
+      <span class="intro-sobre">um livro feito à mão para</span>
+      <h1>Sara</h1>
+      <span class="intro-meta">a Tigresa 🐯 do Lobisomem 🐺</span>
+      <button id="abrir" class="intro-btn">abrir o livro</button>
+    </div>
+  </div>
+
+  <header class="topo">
+    <a href="index.html" class="voltar">← voltar ao site</a>
+    <span class="topo-titulo">Nós · vol. 1</span>
+    <div class="topo-acoes">
+      <button id="btn-sumario" aria-label="ir para o sumário">☰</button>
+      <button id="btn-som" aria-label="desligar som">🔊</button>
+    </div>
+  </header>
+
+  <main class="palco">
+    <div id="livro-3d" class="livro-3d">
+      <div id="livro" class="livro" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <nav class="navegacao">
+    <button id="ant" aria-label="página anterior">‹</button>
+    <div class="nav-meio">
+      <span id="indicador">capa</span>
+      <div id="progresso" class="progresso"><i></i></div>
+    </div>
+    <button id="prox" aria-label="próxima página">›</button>
+  </nav>
+
+  <div id="foto-grande" class="foto-grande" role="dialog" aria-label="foto ampliada">
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+  </div>
+
+  <div id="video-grande" class="foto-grande video-grande" role="dialog" aria-label="vídeo do pedido">
+    <button class="fechar" aria-label="fechar">×</button>
+    <video controls playsinline preload="none"></video>
+  </div>
+
+  <script src="album-arte.js"></script>
+  <script src="album.js"></script>
+</body>
+</html>

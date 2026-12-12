@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel &amp; Sara</title>
+  <meta name="description" content="Um ano de namoro. Um ano e três meses de nós.">
+  <meta name="theme-color" content="#0a1430">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!--
+  ✏️ ONDE EDITAR:
+  - Nomes, datas, música, vídeo, história, galeria, cards, planos e jogos → script.js (bem no topo)
+  - A CARTA → aqui embaixo, procure por "✏️ CARTA"
+  - Cores → style.css (bem no topo)
+  - Fotos → pasta "fotos/"  ·  Música → pasta "musica/"  ·  Vídeos → pasta "videos/"
+-->
+<body class="travado">
+  <div id="progresso" class="progresso" aria-hidden="true"></div>
+  <div id="fundo-fotos" class="fundo-fotos" aria-hidden="true"></div>
+  <canvas id="confete" class="confete" aria-hidden="true"></canvas>
+
+  <!-- ================= ABERTURA ================= -->
+  <div id="intro" class="intro">
+    <div class="intro-conteudo">
+      <p class="intro-pre">uma história em capítulos</p>
+      <button id="abrir" class="selo" aria-label="Abrir">
+        <span class="selo-anel" aria-hidden="true"></span>
+        <span class="selo-letras"><span data-inicial-dele>D</span><i>&amp;</i><span data-inicial-dela>S</span></span>
+      </button>
+      <p class="intro-dica">toque no selo para abrir</p>
+    </div>
+  </div>
+
+  <!-- ================= MENU ================= -->
+  <nav class="menu" aria-label="Seções">
+    <a href="#inicio" class="menu-mono"><span data-inicial-dele>D</span>&amp;<span data-inicial-dela>S</span></a>
+    <div class="menu-links">
+      <a href="#historia">História</a>
+      <a href="#memorias">Memórias</a>
+      <a href="#album">Álbum</a>
+      <a href="#musica">Música</a>
+      <a href="#carta-secao">Carta</a>
+      <a href="#jogos">Jogos</a>
+      <a href="#planos-secao">Planos</a>
+    </div>
+  </nav>
+
+  <!-- ================= 1. INÍCIO ================= -->
+  <header id="inicio" class="hero">
+    <div class="hero-texto">
+      <p class="eyebrow">12 · 12 · 2025 &mdash; 12 · 12 · 2026</p>
+      <h1 class="nomes">
+        <span data-nome-dele>Daniel</span>
+        <span class="e">&amp;</span>
+        <span data-nome-dela>Sara</span>
+      </h1>
+      <p class="hero-frase">Um ano de namoro. Um ano e três meses de nós.</p>
+
+      <div class="contador">
+        <div class="toggle" data-ativo="conhecemos" role="group" aria-label="Contar a partir de">
+          <span class="toggle-pilula" aria-hidden="true"></span>
+          <button data-modo="conhecemos" aria-pressed="true">Desde que nos conhecemos</button>
+          <button data-modo="namoro" aria-pressed="false">Desde o pedido</button>
+        </div>
+        <div class="numeros" role="timer" aria-live="off">
+          <div><strong id="c-dias">0</strong><span>dias</span></div>
+          <div><strong id="c-horas">00</strong><span>horas</span></div>
+          <div><strong id="c-min">00</strong><span>min</span></div>
+          <div><strong id="c-seg">00</strong><span>seg</span></div>
+        </div>
+        <p class="resumo"><span id="c-resumo"></span> <em id="c-legenda">desde que a gente se conheceu</em></p>
+      </div>
+    </div>
+
+    <figure class="hero-arco">
+      <div class="arco"><img src="fotos/beijo-lago.jpg" alt="Daniel e Sara se beijando na beira do lago"></div>
+      <figcaption>nós, 2026</figcaption>
+    </figure>
+
+    <a href="#historia" class="rolar" aria-label="Ir para a nossa história"><span></span></a>
+  </header>
+
+  <main>
+    <!-- ================= 2. NOSSA HISTÓRIA (carrossel) ================= -->
+    <section id="historia" class="secao" aria-roledescription="carrossel" aria-label="Nossa história">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">capítulo um</p>
+        <h2>Nossa história</h2>
+        <p class="sub">De um tchau na escola até aqui. Arraste para o lado.</p>
+      </div>
+
+      <div class="hist reveal">
+        <div id="hist-janela" class="hist-janela">
+          <!-- Slides criados pelo script.js (lista TIMELINE) -->
+          <div id="hist-trilho" class="hist-trilho"></div>
+        </div>
+        <div class="hist-controles">
+          <button id="hist-prev" class="seta" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span id="hist-contador" class="contador-slide">01 / 08</span>
+          <button id="hist-next" class="seta" aria-label="Próximo capítulo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div id="hist-pontos" class="hist-pontos"></div>
+      </div>
+
+      <!-- Vídeo do pedido: aparece quando você coloca o link em CONFIG.videoPedido -->
+      <div id="video-pedido" class="video reveal">
+        <p class="eyebrow">o pedido</p>
+        <div class="video-quadro"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. MEMÓRIAS (carrossel 3D) ================= -->
+    <section id="memorias" class="secao memorias" aria-roledescription="carrossel" aria-label="Memórias">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">capítulo dois</p>
+        <h2>Memórias</h2>
+        <p class="sub">Toque na foto do meio para ver em tela cheia.</p>
+      </div>
+      <div class="cf reveal">
+        <div id="cf-palco" class="cf-palco"></div>
+        <div class="cf-rodape">
+          <button id="cf-prev" class="seta" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="cf-info">
+            <p id="cf-legenda" class="cf-legenda" aria-live="polite"></p>
+            <span id="cf-contador" class="contador-slide"></span>
+          </div>
+          <button id="cf-next" class="seta" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÁLBUM (livro que vira página) ================= -->
+    <!-- ✏️ As fotos do álbum vêm da lista ALBUM no script.js -->
+    <section id="album" class="secao album">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">capítulo dois e meio</p>
+        <h2>Nosso álbum</h2>
+        <p class="sub">Toque na página para virar.</p>
+      </div>
+      <div class="livro-palco reveal">
+        <div id="livro" class="livro fechado"></div>
+      </div>
+      <div class="alb-controles">
+        <button id="alb-prev" class="seta" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="alb-contador" class="contador-slide">capa</span>
+        <button id="alb-next" class="seta" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <!-- ✏️ O álbum completo, ilustrado e interativo, fica em album.html -->
+      <p style="text-align:center;margin-top:2.2rem"><a class="btn-linha" href="album.html">Abrir o livro completo ✦</a></p>
+    </section>
+
+    <!-- ================= NOSSA MÚSICA (playlist estilo Spotify) ================= -->
+    <!-- ✏️ Capa, fundo, link e o texto "porque" ficam em CONFIG.musica no script.js -->
+    <section id="musica" class="secao musica">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">trilha sonora</p>
+        <h2>Nossa música</h2>
+      </div>
+
+      <div class="pl reveal">
+        <div id="pl-fundo" class="pl-fundo" aria-hidden="true"></div>
+        <div class="pl-topo">
+          <img id="pl-capa" class="pl-capa" alt="Capa da playlist: Daniel e Sara">
+          <div class="pl-dados">
+            <span class="pl-tipo">Playlist</span>
+            <h3>Daniel &amp; Sara</h3>
+            <p id="pl-desc" class="pl-desc"></p>
+            <p class="pl-meta"><span class="pl-mono">D&amp;S</span><strong data-nome-dele>Daniel</strong> · 1 música · desde 2025</p>
+          </div>
+        </div>
+        <div class="pl-acoes">
+          <button id="pl-play" class="pl-play" aria-label="Tocar ou pausar">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="pl-icone" data-curtir aria-pressed="true" aria-label="Curtir">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.6 1.2 4.6 2.6h2C14 6.2 15.6 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg>
+          </button>
+          <span class="pl-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>
+        </div>
+        <div class="pl-cab-lista" aria-hidden="true"><span>#</span><span>Título</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <button id="pl-faixa" class="pl-faixa" aria-label="Abrir e tocar Pupila">
+          <span class="pl-n"><span class="pl-num">1</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <img class="pl-thumb" src="fotos/beijo-lago.jpg" alt="">
+          <span class="pl-titulo"><strong data-m-titulo>Pupila</strong><small data-m-artista>Anavitória &amp; Vitor Kley</small></span>
+          <span id="pl-dur" class="pl-dur">--:--</span>
+        </button>
+        <p id="sp-aviso" class="sp-aviso" hidden>Coloque o arquivo da música em <code>musica/pupila.mp3</code> para tocar.</p>
+      </div>
+    </section>
+
+    <!-- ================= 4. CARTA ================= -->
+    <section id="carta-secao" class="secao carta-secao">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">capítulo três</p>
+        <h2>Uma carta pra você</h2>
+      </div>
+
+      <button id="envelope" class="envelope reveal" aria-expanded="false" aria-controls="carta" aria-label="Abrir a carta">
+        <span class="env-fundo"></span>
+        <span class="env-papel"><span>Para a Sara</span></span>
+        <span class="env-frente"></span>
+        <span class="env-aba"></span>
+        <span class="env-selo"><span data-inicial-dele>D</span></span>
+        <span class="env-dica">toque para abrir</span>
+      </button>
+
+      <article id="carta" class="carta" hidden>
+        <div class="carta-papel">
+          <span class="carta-dobra" aria-hidden="true"></span>
+          <span class="carta-dobra d2" aria-hidden="true"></span>
+
+          <header class="carta-topo">
+            <div class="carta-mono"><span data-inicial-dele>D</span><i>&amp;</i><span data-inicial-dela>S</span></div>
+            <figure class="carta-selo-postal" aria-hidden="true">
+              <img src="fotos/comeco.jpg" alt="">
+              <figcaption>12·12</figcaption>
+            </figure>
+          </header>
+          <p class="carta-data">12 de dezembro de 2026</p>
+          <div class="carta-ornamento" aria-hidden="true"><span></span>♥<span></span></div>
+
+          <div class="carta-corpo">
+            <!-- ✏️ CARTA: troque o texto abaixo pela sua carta. Cada <p>…</p> é um parágrafo. -->
+            <p class="abertura">Sara, meu amor,</p>
+        <p>Um ano atrás eu te pedi em namoro. Um ano e três meses atrás eu nem imaginava que responder um tchau seu ia me dar a pessoa mais importante da minha vida.</p>
+        <p>Nesse tempo eu aprendi que gosto de tudo em você. Da sua risada, do seu jeito de reagir a tudo, de como você consegue ser engraçada sem nem tentar. Gosto até de quando você me irrita, e mais ainda de quando sou eu que te irrito.</p>
+        <p>Obrigado por cada dia, cada foto, cada besteira e cada abraço. Ainda quero viver muita coisa com você: Tóquio, uma casa nossa, o mundo inteiro.</p>
+        <p>Feliz um ano, meu amor.</p>
+            <!-- ✏️ FIM DA CARTA -->
+          </div>
+
+          <footer class="carta-fim">
+            <p class="assinatura">Com todo o meu amor,<span class="assinatura-nome" data-nome-dele>Daniel</span></p>
+            <span class="carta-cera" aria-hidden="true"><span data-inicial-dele>D</span></span>
+          </footer>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= 5. COISAS QUE EU AMO ================= -->
+    <section id="detalhes" class="secao">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">capítulo quatro</p>
+        <h2>Coisas que eu amo em você</h2>
+        <p class="sub">Toque nos cards.</p>
+      </div>
+      <div id="amo" class="cards"></div>
+    </section>
+
+    <!-- ================= PIADAS INTERNAS ================= -->
+    <!-- ✏️ As piadas ficam na lista PIADAS no script.js -->
+    <section id="piadas-secao" class="secao">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">só a gente entende</p>
+        <h2>Piadas internas</h2>
+        <p class="sub">Se alguém ler isso, não vai entender nada. E é essa a graça.</p>
+      </div>
+      <div id="piadas" class="piadas"></div>
+    </section>
+
+    <!-- ================= 6. MINI JOGOS ================= -->
+    <section id="jogos" class="secao jogos">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">intervalo</p>
+        <h2>Vamos jogar?</h2>
+        <p class="sub">A gente já vive no Roblox e nos jogos de 2. Agora tem esses três, feitos só pra você.</p>
+      </div>
+
+      <div class="abas reveal" role="tablist">
+        <button class="aba" role="tab" aria-selected="true" data-alvo="jogo-memoria">Memória</button>
+        <button class="aba" role="tab" aria-selected="false" data-alvo="jogo-quiz">Quiz</button>
+        <button class="aba" role="tab" aria-selected="false" data-alvo="jogo-raspa">Raspadinha</button>
+      </div>
+
+      <div class="jogos-painel reveal">
+        <!-- Jogo da memória -->
+        <div id="jogo-memoria" class="jogo" role="tabpanel">
+          <div class="jogo-topo">
+            <p>Ache os pares das nossas fotos.</p>
+            <div class="jogo-stats">
+              <span>Jogadas <strong id="mem-jogadas">0</strong></span>
+              <span>Pares <strong id="mem-pares">0/6</strong></span>
+              <button class="btn-texto" data-mem-reiniciar>Reiniciar</button>
+            </div>
+          </div>
+          <div id="mem-grade" class="mem-grade"></div>
+          <div id="mem-fim" class="jogo-fim" hidden>
+            <p class="jogo-fim-titulo">Você ganhou ♥</p>
+            <p id="mem-fim-texto"></p>
+            <button class="btn-linha" data-mem-reiniciar>Jogar de novo</button>
+          </div>
+        </div>
+
+        <!-- Quiz -->
+        <div id="jogo-quiz" class="jogo" role="tabpanel" hidden>
+          <div id="quiz-caixa" class="quiz"></div>
+        </div>
+
+        <!-- Raspadinha -->
+        <div id="jogo-raspa" class="jogo" role="tabpanel" hidden>
+          <div class="raspa">
+            <p class="raspa-intro">Raspe com o dedo ou com o mouse para descobrir o seu prêmio.</p>
+            <div class="raspa-bilhete">
+              <div class="raspa-premio">
+                <span id="raspa-num" class="raspa-num">Vale nº 01</span>
+                <p id="raspa-texto"></p>
+              </div>
+              <canvas id="raspa-canvas" aria-label="Área para raspar"></canvas>
+            </div>
+            <button id="raspa-outra" class="btn-linha" hidden>Outra raspadinha</button>
+            <p class="raspa-nota">Válido pra sempre. Sem prazo de validade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. PLANOS ================= -->
+    <section id="planos-secao" class="secao">
+      <div class="cabecalho reveal">
+        <p class="eyebrow">próximos capítulos</p>
+        <h2>Nossos planos</h2>
+        <p class="sub">O que ainda vem por aí.</p>
+      </div>
+      <div id="planos" class="planos"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-mono"><span data-inicial-dele>D</span><i>&amp;</i><span data-inicial-dela>S</span></div>
+    <p><span data-nome-dele>Daniel</span> &amp; <span data-nome-dela>Sara</span></p>
+    <p class="rodape-apelidos">a Tigresa 🐯 e o Lobisomem 🐺</p>
+    <p class="rodape-data">desde 12 de setembro de 2025</p>
+  </footer>
+
+  <!-- Botão da rolagem automática (canto inferior esquerdo) -->
+  <button id="auto-rolar" class="auto-rolar" aria-pressed="false" aria-label="Rolar a página sozinha">
+    <span class="ar-icone" aria-hidden="true"><i></i></span>
+    <span class="ar-on">rolando · toque para pausar</span>
+    <span class="ar-off">rolar sozinho</span>
+  </button>
+
+  <!-- ================= TELA "TOCANDO AGORA" (abre ao tocar no player) ================= -->
+  <div id="agora" class="agora" hidden>
+    <div class="sp" role="dialog" aria-modal="true" aria-label="Tocando agora">
+        <div id="sp-fundo" class="sp-fundo" aria-hidden="true"></div>
+        <div class="sp-conteudo">
+          <div class="sp-topo">
+            <button id="sp-fechar" class="sp-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div><span>Tocando da playlist</span><strong>Daniel &amp; Sara</strong></div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+          </div>
+
+          <div class="sp-capa-wrap"><img id="sp-capa" class="sp-capa" alt="Capa: Daniel e Sara"></div>
+
+          <div class="sp-info">
+            <div class="sp-titulos">
+              <h3 data-m-titulo>Pupila</h3>
+              <p data-m-artista>Anavitória &amp; Vitor Kley</p>
+            </div>
+            <button id="sp-curtir" class="sp-curtir" data-curtir aria-pressed="true" aria-label="Curtir">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.6 1.2 4.6 2.6h2C14 6.2 15.6 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg>
+            </button>
+          </div>
+
+          <div id="sp-progresso" class="sp-progresso" role="slider" aria-label="Posição da música"><span id="sp-barra" class="sp-barra"></span></div>
+          <div class="sp-tempos"><span id="sp-atual">0:00</span><span id="sp-total">--:--</span></div>
+
+          <div class="sp-controles">
+            <button id="sp-aleatorio" class="sp-mini" aria-pressed="false" aria-label="Aleatório">
+              <svg viewBox="0 0 24 24"><path d="M3 7h3.5c4 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1.6 3.8-3.4M14 9.5C15 8 16 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
+            </button>
+            <button id="sp-voltar" class="sp-med" aria-label="Voltar ao início">
+              <svg viewBox="0 0 24 24"><path d="M18 5 9 12l9 7zM6 5v14" fill="currentColor"/></svg>
+            </button>
+            <button id="sp-play" class="sp-play" aria-label="Tocar ou pausar">
+              <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <button id="sp-avancar" class="sp-med" aria-label="Tocar de novo">
+              <svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14" fill="currentColor"/></svg>
+            </button>
+            <button id="sp-repetir" class="sp-mini" aria-pressed="true" aria-label="Repetir">
+              <svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13l-3-3M20 13v2a3 3 0 0 1-3 3H4l3 3"/></svg>
+            </button>
+          </div>
+
+
+          <div class="sp-letra">
+            <span>Por que é a nossa</span>
+            <p id="sp-porque"></p>
+          </div>
+          <a id="sp-link" class="btn-linha sp-link" target="_blank" rel="noopener" hidden>Ouvir no Spotify</a>
+        </div>
+  </div>
+
+  <!-- ================= PLAYER ================= -->
+  <div id="player" class="player" role="button" tabindex="0" aria-label="Abrir o player de música">
+    <img id="p-capa" class="p-capa" alt="" aria-hidden="true">
+    <div class="p-info">
+      <strong data-m-titulo></strong>
+      <span id="p-artista" class="p-artista" data-m-artista></span>
+    </div>
+    <button id="p-curtir" class="p-curtir" data-curtir aria-pressed="true" aria-label="Curtir">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.6 1.2 4.6 2.6h2C14 6.2 15.6 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg>
+    </button>
+    <button id="p-play" class="p-play" aria-label="Tocar ou pausar a música">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <span id="p-progresso" class="p-progresso"><span id="p-barra"></span></span>
+    <audio id="audio" loop preload="metadata"></audio>
+  </div>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto em tela cheia">
+    <button class="lb-fechar" aria-label="Fechar">×</button>
+    <button class="lb-nav lb-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <figure class="lb-palco">
+      <img id="lb-img" alt="">
+      <figcaption><span id="lb-legenda"></span><span id="lb-contador"></span></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

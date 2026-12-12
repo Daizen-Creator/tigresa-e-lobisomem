@@ -1,0 +1,8 @@
+# configurações locais do editor/Claude
+.claude/
+
+# música com direitos autorais: fica só no computador, não vai para o site público
+musica/*.mp3
+
+# arquivos de teste
+_teste*.html

@@ -735,7 +735,7 @@ body.pronto .auto-rolar { translate: 0 0; }
   .reveal, .slide-texto > * { opacity: 1; transform: none; }
 }
 
-/* player do Spotify (site publicado, sem o .mp3) */
-.sp-embed-caixa { display: none; margin-top: 18px; }
-body.modo-spotify .sp-embed-caixa { display: block; }
-.sp-embed-caixa iframe { display: block; border-radius: 12px; }
+/* clipe oficial no YouTube (site publicado, sem o .mp3) */
+.sp-embed-caixa { display: none; margin-top: 18px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+body.modo-video .sp-embed-caixa { display: block; }
+.sp-embed-caixa iframe { display: block; width: 100%; height: 100%; border: 0; }

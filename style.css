@@ -734,3 +734,8 @@ body.pronto .auto-rolar { translate: 0 0; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .reveal, .slide-texto > * { opacity: 1; transform: none; }
 }
+
+/* player do Spotify (site publicado, sem o .mp3) */
+.sp-embed-caixa { display: none; margin-top: 18px; }
+body.modo-spotify .sp-embed-caixa { display: block; }
+.sp-embed-caixa iframe { display: block; border-radius: 12px; }

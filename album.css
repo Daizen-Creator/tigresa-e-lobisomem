@@ -650,3 +650,7 @@ img { display: block; max-width: 100%; }
 .livro:not(.duplo) .face.verso { display: none; }
 .livro:not(.duplo) .face::after { display: none; }
 .livro:not(.duplo) .folha.virada > .face { opacity: 1; transition: none; }
+
+/* vitrola com o player do Spotify (site publicado) */
+.com-spotify .vitrola-btn { width: 62cqw; }
+.vitrola-spotify { width: 100%; border: 0; border-radius: 12px; }

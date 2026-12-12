@@ -14,6 +14,7 @@ const A = {
   tchau: '2025-09-12T07:30:00',     // ✏️ o dia do tchau na escola
   pedido: '2025-12-12T20:00:00',    // ✏️ o dia do pedido
   musica: 'musica/pupila.mp3',
+  spotifyId: '7Gk5OrMYaMRtT2JmgJVAfk',   // ✏️ usado no site publicado (sem o .mp3)
   musicaTitulo: 'Pupila',
   musicaArtista: 'Anavitória & Vitor Kley',
   videoPedido: 'videos/pedido.mp4', // ✏️ deixe '' para esconder o botão
@@ -591,7 +592,13 @@ P.push({
         som.play().then(() => {
           btn.classList.add('tocando');
           $('.vitrola-status', el).textContent = 'tocando… toque de novo para pausar';
-        }).catch(() => { $('.vitrola-status', el).textContent = 'não consegui tocar a música 😢'; });
+        }).catch(() => {
+          // sem o .mp3 (site publicado): mostra o player oficial do Spotify
+          if (!$('iframe', el)) {
+            el.classList.add('com-spotify');
+            $('.vitrola-status', el).outerHTML = '<iframe class="vitrola-spotify" src="https://open.spotify.com/embed/track/' + A.spotifyId + '?utm_source=generator" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Pupila no Spotify"></iframe><p class="texto pequeno">toque no play do Spotify ▶</p>';
+          }
+        });
       } else {
         som.pause();
         btn.classList.remove('tocando');

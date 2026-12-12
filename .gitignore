@@ -6,3 +6,6 @@ musica/*.mp3
 
 # arquivos de teste
 _teste*.html
+
+# artes do Instagram (ficam só no computador)
+instagram/

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <!--
   ✏️ ONDE EDITAR:
@@ -190,7 +190,8 @@
           <span class="pl-titulo"><strong data-m-titulo>Pupila</strong><small data-m-artista>Anavitória &amp; Vitor Kley</small></span>
           <span id="pl-dur" class="pl-dur">--:--</span>
         </button>
-        <p id="sp-aviso" class="sp-aviso" hidden>Coloque o arquivo da música em <code>musica/pupila.mp3</code> para tocar.</p>
+        <!-- Player do Spotify: só aparece no site publicado (onde não tem o .mp3) -->
+        <div class="sp-embed-caixa"><div id="sp-embed"></div></div>
       </div>
     </section>
 
@@ -428,6 +429,6 @@
     <button class="lb-nav lb-next" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

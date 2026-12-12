@@ -16,7 +16,9 @@ const CONFIG = {
     artista: "Anavitória & Vitor Kley", // ✏️ troque se for outra versão
     capa: "fotos/beijo-lago.jpg",       // ✏️ "capa do álbum" no player grande
     fundo: "fotos/setembro-2026-c.jpg", // ✏️ foto do fundo personalizado (fica desfocada)
-    linkSpotify: "",                    // ✏️ opcional: cole o link da música no Spotify
+    linkSpotify: "https://open.spotify.com/track/7Gk5OrMYaMRtT2JmgJVAfk", // ✏️ link da música no Spotify
+    // No site publicado não tem o .mp3 (direitos autorais): o player toca pelo Spotify
+    spotifyId: "7Gk5OrMYaMRtT2JmgJVAfk",
     porque: "Porque toda vez que toca, eu penso em você.", // ✏️ por que essa é a nossa música
   },
 
@@ -641,14 +643,47 @@ $("#sp-porque").textContent = M.porque;
 if (M.linkSpotify) { const l = $("#sp-link"); l.href = M.linkSpotify; l.hidden = false; }
 let audioOk = true;
 const tempo = (t) => (isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "--:--");
+// Sem o .mp3 (site publicado): usa o player oficial do Spotify por trás dos mesmos botões
+let sp = null, spPausado = true, spDur = 0;
+function usarSpotify() {
+  if (document.body.classList.contains("modo-spotify") || !M.spotifyId) return;
+  document.body.classList.add("modo-spotify");
+  window.onSpotifyIframeApiReady = (API) => {
+    API.createController($("#sp-embed"), { uri: "spotify:track:" + M.spotifyId, width: "100%", height: 80 }, (c) => {
+      sp = c;
+      c.addListener("playback_update", (e) => {
+        const { isPaused, position, duration } = e.data;
+        spPausado = isPaused; spDur = duration;
+        document.body.classList.toggle("tocando", !isPaused);
+        if (!duration) return;
+        const f = position / duration;
+        $("#p-barra").style.transform = `scaleX(${f})`;
+        $("#sp-barra").style.width = f * 100 + "%";
+        $("#sp-atual").textContent = tempo(position / 1000);
+        $("#sp-total").textContent = tempo(duration / 1000);
+        $("#pl-dur").textContent = tempo(duration / 1000);
+      });
+    });
+  };
+  const sc = document.createElement("script");
+  sc.src = "https://open.spotify.com/embed/iframe-api/v1";
+  sc.async = true;
+  document.head.appendChild(sc);
+}
 audio.addEventListener("error", () => {
   audioOk = false;
   document.body.classList.add("sem-audio");
-  
-  $("#sp-aviso").hidden = false;
+  usarSpotify();
 });
-function tocar() { if (audioOk) audio.play().catch(() => {}); }
-const alternar = () => (audio.paused ? tocar() : audio.pause());
+function tocar() {
+  if (audioOk) audio.play().catch(() => {});
+  else if (sp) sp.resume();
+}
+function pausar() { if (audioOk) audio.pause(); else if (sp) sp.pause(); }
+const alternar = () => {
+  if (audioOk) return audio.paused ? tocar() : audio.pause();
+  if (sp) sp.togglePlay();
+};
 $("#p-play").addEventListener("click", (e) => { e.stopPropagation(); alternar(); });
 $("#pl-play").addEventListener("click", alternar);
 $("#sp-play").addEventListener("click", alternar);
@@ -663,14 +698,17 @@ audio.addEventListener("timeupdate", () => {
   $("#sp-atual").textContent = tempo(audio.currentTime);
 });
 function buscar(e) {
-  if (!audio.duration) return;
   const r = e.currentTarget.getBoundingClientRect();
-  audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * audio.duration;
+  const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  if (!audioOk) { if (sp && spDur) sp.seek(f * spDur / 1000); return; }
+  if (!audio.duration) return;
+  audio.currentTime = f * audio.duration;
 }
 $("#p-progresso").addEventListener("click", buscar);
 $("#sp-progresso").addEventListener("click", buscar);
-$("#sp-voltar").addEventListener("click", () => { audio.currentTime = 0; tocar(); });
-$("#sp-avancar").addEventListener("click", () => { audio.currentTime = 0; tocar(); });
+const doComeco = () => { if (audioOk) { audio.currentTime = 0; tocar(); } else if (sp) { sp.seek(0); sp.resume(); } };
+$("#sp-voltar").addEventListener("click", doComeco);
+$("#sp-avancar").addEventListener("click", doComeco);
 $("#sp-repetir").addEventListener("click", function () {
   audio.loop = !audio.loop; this.setAttribute("aria-pressed", audio.loop);
 });

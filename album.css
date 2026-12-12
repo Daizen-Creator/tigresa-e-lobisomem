@@ -610,3 +610,13 @@ img { display: block; max-width: 100%; }
 /* ---------- cliques no livro 3D ---------- */
 .folha, .folha .face { pointer-events: none; }
 .folha.ativa:not(.virada) > .frente, .folha.ativa.virada > .verso { pointer-events: auto; }
+
+/* ---------- celular e tablet ----------
+   O livro inclinado em 3D (perspectiva dentro de perspectiva) não é desenhado
+   inteiro em alguns celulares Android (aparece cortado/misturado).
+   Em telas de toque o livro fica reto; a virada de página continua em 3D. */
+@media (hover: none), (max-width: 899px) {
+  .palco { perspective: none; }
+  .livro-3d { transform: none !important; transition: none; }
+  .pilha.esq, .pilha.dir { transform: none; }
+}

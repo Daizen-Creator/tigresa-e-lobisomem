@@ -146,7 +146,7 @@ ARTE.floresta = `
   <g clip-path="url(#fl-moldura)">
     <g filter="url(#aquarela)">
       <rect width="300" height="220" fill="url(#fl-ceu)"/>
-      ${Array.from({ length: 55 }, (_, i) => `<circle class="${i % 6 ? '' : 'cintila'}" cx="${(i * 73 + 11) % 300}" cy="${(i * 37) % 110}" r="${i % 7 ? 0.6 : 1.2}" fill="#f3eee4" opacity="${0.35 + (i % 4) * 0.15}" style="animation-delay:${(i % 9) * 0.4}s"/>`).join('')}
+      ${Array.from({ length: 55 }, (_, i) => i % 6 ? `<circle cx="${(i * 73 + 11) % 300}" cy="${(i * 37) % 110}" r="${i % 7 ? 0.6 : 1.2}" fill="#f3eee4" opacity="${0.35 + (i % 4) * 0.15}"/>` : '').join('')}
       <circle cx="226" cy="54" r="46" fill="url(#fl-halo)"/>
       <circle cx="226" cy="54" r="21" fill="#f3eee4"/>
       <g fill="#d9d2c3" opacity=".55"><circle cx="219" cy="49" r="4"/><circle cx="232" cy="60" r="3"/><circle cx="230" cy="45" r="2"/></g>
@@ -156,6 +156,7 @@ ARTE.floresta = `
       ${[[0, 220, 120], [44, 222, 96], [92, 220, 82], [240, 220, 104], [300, 222, 128]].map(([x, b, a]) => pinheiro(x, b, a, '#070c1f')).join('')}
       <path d="M0 206 Q150 196 300 208 V220 H0Z" fill="#03060e"/>
     </g>
+    ${Array.from({ length: 55 }, (_, i) => i % 6 ? '' : `<circle class="cintila" cx="${(i * 73 + 11) % 300}" cy="${(i * 37) % 110}" r="1.2" fill="#f3eee4" style="animation-delay:${(i % 9) * 0.4}s"/>`).join('')}
     <rect class="nevoa-anda" x="-300" y="176" width="900" height="30" fill="url(#fl-nevoa)"/>
     ${Array.from({ length: 9 }, (_, i) => `<circle class="vagalume" cx="${30 + i * 31}" cy="${170 + (i % 3) * 12}" r="1.3" fill="#f6e27a" style="animation-delay:${i * 0.7}s"/>`).join('')}
     <g class="olhos lobo"><ellipse cx="126" cy="186" rx="3.4" ry="2" fill="#f2d24b"/><ellipse cx="140" cy="186" rx="3.4" ry="2" fill="#f2d24b"/></g>

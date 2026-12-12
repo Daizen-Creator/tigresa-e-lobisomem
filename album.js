@@ -217,7 +217,8 @@ const confete = (() => {
   let parts = [];
   let rodando = false;
   const cores = ['#d6bb84', '#f3eee4', '#9db3e0', '#c9475b', '#e8a0ae'];
-  function tam() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  const DPR = Math.min(devicePixelRatio || 1, 1.5);
+  function tam() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; }
   addEventListener('resize', tam); tam();
   function coracao(x, y, s) {
     cx.beginPath();
@@ -230,7 +231,7 @@ const confete = (() => {
   }
   function passo() {
     cx.clearRect(0, 0, cv.width, cv.height);
-    const k = devicePixelRatio;
+    const k = DPR;
     parts = parts.filter(p => p.y < innerHeight + 40 && p.vida > 0);
     for (const p of parts) {
       p.vy += 0.12; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vida--;
@@ -997,6 +998,10 @@ function irPara(p, animar = true) {
     f.classList.toggle('virada', virada);
     // só as páginas que estão à vista recebem cliques
     f.classList.toggle('ativa', modoDuplo ? (i === cur || i === cur - 1) : i === cur);
+    // folhas longe da página atual não são desenhadas (deixa o celular leve)
+    f.classList.toggle('longe', i < cur - 2 || i > cur + 1);
+    // celular (uma página por vez): só a página atual aparece
+    f.classList.toggle('atual', !modoDuplo && i === cur);
   });
   if (animar && antigo !== cur) somPagina();
 

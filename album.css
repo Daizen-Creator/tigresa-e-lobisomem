@@ -620,3 +620,33 @@ img { display: block; max-width: 100%; }
   .livro-3d { transform: none !important; transition: none; }
   .pilha.esq, .pilha.dir { transform: none; }
 }
+
+/* folhas longe da página atual ficam escondidas (não gastam desenho) */
+.folha.longe { visibility: hidden; }
+
+/* celular e tablet: sem o filtro de aquarela e sem animações contínuas (pesadas) */
+@media (hover: none), (max-width: 899px) {
+  svg [filter] { filter: none !important; }
+  .cintila, .nevoa-anda, .vagalume, .capa-dica, .btn-start, .intro-btn { animation: none !important; }
+  .vagalume { opacity: .7; }
+  .pg::before { display: none; }
+  .foto-grande { backdrop-filter: none; }
+}
+
+/* ---------- uma página por vez (celular e janelas estreitas) ----------
+   Sem 3D: a página atual aparece e a anterior desliza para o lado.
+   Os celulares não desenham bem várias folhas em 3D (ficam cortadas/misturadas). */
+.livro:not(.duplo) { perspective: none; }
+.livro:not(.duplo) .folha {
+  transform-style: flat; transform: translateX(28px); opacity: 0; visibility: hidden;
+  transition: transform .38s ease, opacity .38s ease, visibility 0s linear .38s;
+}
+.livro:not(.duplo) .folha.virada { transform: translateX(-28px); }
+.livro:not(.duplo) .folha.atual {
+  transform: none; opacity: 1; visibility: visible;
+  transition: transform .38s ease, opacity .38s ease, visibility 0s;
+}
+.livro:not(.duplo) .face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+.livro:not(.duplo) .face.verso { display: none; }
+.livro:not(.duplo) .face::after { display: none; }
+.livro:not(.duplo) .folha.virada > .face { opacity: 1; transition: none; }
